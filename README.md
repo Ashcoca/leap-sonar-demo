@@ -32,7 +32,23 @@ mvn clean verify sonar:sonar -Dsonar.qualitygate.wait=true
 
 
 
-Jenkins
+## Jenkins
+
+### In Jenkins:
+
+#### Install the SonarQube Scanner for Jenkins plugin:
+
+In Manage Jenkins => System, add a SonarQube server named `sonar` with the host URL and a Secret **text** credential holding the analysis token, credential ID, give it a name: `sonar-token`
+
+### In SonarQube:
+
+#### Add a Webhook
+
+Under Administration => Configuration => Webhooks pointing at `http://your-jenkins/sonarqube-webhook/` so the server can push gate results back to Jenkins.
+
+### Adding to pipeline script
+
+Open your Jenkinsfile and add this stage to your pipeline script:
 
 ```groovy
 stage('Quality Gate') {
