@@ -16,6 +16,30 @@ Create Global Access token in Sonar then:
 
 Run:
 
-`mvn clean test`
+```bash
+mvn clean test
+```
 
-`mvn clean verify sonar:sonar`
+```bash
+mvn clean verify sonar:sonar
+```
+
+>The previous command run ran by generating a report, now let's make it a gate instead by adding a flag:
+
+```bash
+mvn clean verify sonar:sonar -Dsonar.qualitygate.wait=true
+```
+
+
+
+Jenkins
+
+```groovy
+stage('Quality Gate') {
+    steps {
+        withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+            sh 'mvn -B sonar:sonar -Dsonar.token=$SONAR_TOKEN -Dsonar.qualitygate.wait=true'
+        }
+    }
+}
+```
