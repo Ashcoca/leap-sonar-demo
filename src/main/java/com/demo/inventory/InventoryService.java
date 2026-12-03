@@ -1,13 +1,16 @@
 package com.demo.inventory;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * InventoryService: a small inventory service for the SonarQube demo.
- *
- * This class deliberately contains a handful of common code smells and bugs
- * so the first SonarQube scan has something interesting to report.
+/*
+  InventoryService — a small inventory service for the SonarQube demo.
+ 
+  This class deliberately contains a handful of common code smells and bugs
+  so the first SonarQube scan has something interesting to report.
  */
 public class InventoryService {
 
@@ -35,7 +38,6 @@ public class InventoryService {
             items.add(item + ":" + sku);
             totalAdded++;
         } catch (Exception e) {
-            // ignore
         }
     }
 
@@ -50,9 +52,9 @@ public class InventoryService {
     }
 
     // Security hotspot: hard-coded credential sonar will want you to review
-    public String getDatabaseUrl() {
-        String password = "admin123";
-        return "jdbc:postgresql://localhost:5432/inventory?user=svc&password=" + password;
+    public Connection getDatabaseConnection() throws SQLException {
+        return DriverManager.getConnection(
+            "jdbc:postgresql://localhost:5432/inventory?user=svc&password=admin123");
     }
 
     // Code smell: method does two things, poor cohesion
