@@ -51,10 +51,10 @@ Under Administration => Configuration => Webhooks pointing at `http://your-jenki
 Open your Jenkinsfile and add this stage to your pipeline script:
 
 ```groovy
-stage('Quality Gate') {
+stage('SonarQube Scan') {
     steps {
         withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
-            sh 'mvn -B sonar:sonar -Dsonar.token=$SONAR_TOKEN -Dsonar.qualitygate.wait=true'
+            sh 'mvn -B sonar:sonar -Dsonar.token=$SONAR_TOKEN'
         }
     }
 }
@@ -68,10 +68,10 @@ If you have issues with the above snippet, it may be due to a missing Sonar URL,
 You can also rewrite the Jenkinsfile block to include this information:
 
 ```groovy
-stage('Quality Gate') {
+stage('SonarQube Scan') {
     steps {
         withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
-            sh 'mvn -B sonar:sonar -Dsonar.host.url=http://your-sonarqube-url:9000 -Dsonar.token=$SONAR_TOKEN -Dsonar.qualitygate.wait=true'
+            sh 'mvn -B sonar:sonar -Dsonar.host.url=http://your-sonarqube-url:9000 -Dsonar.token=$SONAR_TOKEN'
         }
     }
 }
