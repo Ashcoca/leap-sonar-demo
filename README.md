@@ -8,11 +8,11 @@ Steps:
 
 ### Generate an analysis token
 
-My Account, Security, Generate Tokens. Shown once, then export SONAR_TOKEN=...
+My Account, Security, Generate Tokens. The token is only shown once so be sure to copy it down!
 
-Create Global Access token in Sonar then:
+Create Global Access token in Sonar then in terminal:
+
 `export SONAR_TOKEN=paste-the-token-here`
-
 
 Run:
 
@@ -24,7 +24,7 @@ mvn clean test
 mvn clean verify sonar:sonar
 ```
 
->The previous command run ran by generating a report, now let's make it a gate instead by adding a flag:
+> The previous command run ran by generating a report, now let's make it a gate instead by adding a flag:
 
 ```bash
 mvn clean verify sonar:sonar -Dsonar.qualitygate.wait=true
