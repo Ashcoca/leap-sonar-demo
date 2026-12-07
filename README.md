@@ -42,9 +42,9 @@ In Manage Jenkins => System, add a SonarQube server named `sonar` with the host 
 
 ### In SonarQube:
 
-#### Add a Webhook
+#### Add a Webhook (if you want a blocking Quality Gate)
 
-Under Administration => Configuration => Webhooks pointing at `http://your-jenkins/sonarqube-webhook/` so the server can push gate results back to Jenkins.
+Under Administration => Configuration => Webhooks pointing at `http://your-jenkins/sonarqube-webhook/` so the server can push gate results back to Jenkins. You need this if you want to add the 
 
 ### Adding to pipeline script
 
@@ -72,6 +72,18 @@ stage('SonarQube Scan') {
     steps {
         withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
             sh 'mvn -B sonar:sonar -Dsonar.host.url=http://your-sonarqube-url:9000 -Dsonar.token=$SONAR_TOKEN'
+        }
+    }
+}
+```
+
+Alternative: this solution uses `withSonarQubeEnv` which is built into the Jenkins SonarQube plugin, it automatically injects the sonar URL and the secret that we configured in Jenkins
+
+```groovy
+stage('SonarQube Scan') {
+    steps {
+        withSonarQubeEnv('sonar') {
+            sh 'mvn -B sonar:sonar'
         }
     }
 }
