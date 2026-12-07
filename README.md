@@ -59,3 +59,20 @@ stage('Quality Gate') {
     }
 }
 ```
+
+
+If you have issues with the above snippet, it may be due to a missing Sonar URL, you can update it in your `pom.xml` see the file in this repo for an example.
+
+`pom.xml`: Inside a `<properties>` block as `<sonar.host.url>http://your-server:9000</sonar.host.url>`
+
+You can also rewrite the Jenkinsfile block to include this information:
+
+```groovy
+stage('Quality Gate') {
+    steps {
+        withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+            sh 'mvn -B sonar:sonar -Dsonar.host.url=http://your-sonarqube-url:9000 -Dsonar.token=$SONAR_TOKEN -Dsonar.qualitygate.wait=true'
+        }
+    }
+}
+```
