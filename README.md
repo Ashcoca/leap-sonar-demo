@@ -103,13 +103,17 @@ stage('SonarQube Scan') {
 ```
 
 
-Updating Jacoco output directory:
+Ignore this:
 
 ```
-   post {
-        always {
-            junit allowEmptyResults: true, testResults: '**/target/surefire-reports/*.xml'
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+                        sh 'bash mvnw -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.2.0.4988:sonar -Dsonar.token="$SONAR_TOKEN"'
+                    }
+                }
+            }
         }
-    }
 
 ```
