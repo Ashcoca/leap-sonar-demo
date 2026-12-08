@@ -101,3 +101,15 @@ stage('SonarQube Scan') {
             }
         }
 ```
+
+
+Updating Jacoco output directory:
+
+```
+   post {
+        always {
+            junit allowEmptyResults: true, testResults: '**/target/surefire-reports/*.xml'
+        }
+    }
+
+```
