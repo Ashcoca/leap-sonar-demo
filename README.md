@@ -50,34 +50,7 @@ Under Administration => Configuration => Webhooks pointing at `http://your-jenki
 
 Open your Jenkinsfile and add this stage to your pipeline script:
 
-```groovy
-stage('SonarQube Scan') {
-    steps {
-        withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
-            sh 'mvn -B sonar:sonar -Dsonar.token=$SONAR_TOKEN'
-        }
-    }
-}
-```
-
-
-If you have issues with the above snippet, it may be due to a missing Sonar URL, you can update it in your `pom.xml` see the file in this repo for an example.
-
-`pom.xml`: Inside a `<properties>` block as `<sonar.host.url>http://your-server:9000</sonar.host.url>`
-
-You can also rewrite the Jenkinsfile block to include this information:
-
-```groovy
-stage('SonarQube Scan') {
-    steps {
-        withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
-            sh 'mvn -B sonar:sonar -Dsonar.host.url=http://your-sonarqube-url:9000 -Dsonar.token=$SONAR_TOKEN'
-        }
-    }
-}
-```
-
-Alternative: this solution uses `withSonarQubeEnv` which is built into the Jenkins SonarQube plugin, it automatically injects the sonar URL and the secret that we configured in Jenkins
+This solution uses `withSonarQubeEnv` which is built into the Jenkins SonarQube plugin, it automatically injects the sonar URL and the secret that we configured in Jenkins
 
 ```groovy
 stage('SonarQube Scan') {
@@ -89,6 +62,7 @@ stage('SonarQube Scan') {
 }
 ```
 
+Full Example:
 
 ```
         stage('SonarQube Analysis') {
@@ -100,20 +74,4 @@ stage('SonarQube Scan') {
                 }
             }
         }
-```
-
-
-Ignore this:
-
-```
-        stage('SonarQube Analysis') {
-            steps {
-                withSonarQubeEnv('SonarQube') {
-                    withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
-                        sh 'bash mvnw -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.2.0.4988:sonar -Dsonar.token="$SONAR_TOKEN"'
-                    }
-                }
-            }
-        }
-
 ```
